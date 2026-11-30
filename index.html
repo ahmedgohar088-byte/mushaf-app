@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>المصحف المجمع</title>
+    <meta name="description" content="تطبيق المصحف المجمع لقراءة واستماع القرآن الكريم بالروايات أوفلاين وأونلاين" />
+    <meta property="og:title" content="المصحف المجمع" />
+    <meta property="og:description" content="تطبيق المصحف المجمع لقراءة واستماع القرآن الكريم بالروايات أوفلاين وأونلاين" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#FDFBF7" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('mushaf_theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#1A1A1A' : '#FDFBF7');
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/png" href="app-icon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:image" content="app-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app-container">
+      
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="header-brand" id="btn-brand-home">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">المصحف المجمع</div>
+            <div class="brand-subtitle">قرآن كريم • قراءة واستماع</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+
+          <button class="icon-btn" id="btn-theme-toggle" title="تبديل الوضع الليلي / الفاتح" aria-label="تبديل الوضع">
+            <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <button class="icon-btn" id="btn-menu-toggle" title="القائمة الجانبية" aria-label="فتح القائمة">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ============================================== -->
+      <!-- VIEW 1: HOME SCREEN (الشاشة الرئيسية)           -->
+      <!-- ============================================== -->
+      <main id="view-home" class="view-content active">
+        <!-- Hero Card -->
+        <div class="home-hero-card">
+          <div class="hero-header-row">
+            <span class="hero-pill">
+              <span>✦</span> المصحف المجمع المتكامل
+            </span>
+            <span class="hero-status-tag" id="network-status-label">متصل بالإنترنت</span>
+          </div>
+
+          <p style="font-size: 0.95rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">
+            مرحباً بك في المصحف المجمع، رفيقك لقراءة واستماع كتاب الله وتتبع ختماتك دون اتصال.
+          </p>
+
+
+          <!-- Continue Reading / Listening Box -->
+          <div id="continue-reading-container" style="display: none;">
+            <div class="continue-card">
+              <div class="continue-info">
+                <div class="continue-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                  متابعة من حيث توقفت
+                </div>
+                <div class="continue-surah" id="continue-surah-title">سورة الفاتحة</div>
+                <div class="continue-sub" id="continue-surah-sub">الآية رقم ١</div>
+              </div>
+              <button class="btn-continue" id="btn-resume-reading">
+                استئناف
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Continue Listening Box -->
+          <div id="continue-listening-container" style="display: none; margin-top: 8px;">
+            <div class="continue-card" style="border-color: var(--accent-gold-border);">
+              <div class="continue-info">
+                <div class="continue-label">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                  متابعة الاستماع
+                </div>
+                <div class="continue-surah" id="continue-audio-title">سورة البقرة</div>
+                <div class="continue-sub" id="continue-audio-sub">الشيخ أحمد نعينع (حفص عن عاصم)</div>
+              </div>
+              <button class="btn-continue" id="btn-resume-audio" style="background: var(--bg-card); color: var(--accent-gold); border: 1.5px solid var(--accent-gold);">
+                تشغيل
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="home-stats-strip">
+          <div class="stat-pill" id="stat-pill-khatma" style="cursor: pointer;">
+            <div class="stat-num" id="home-khatma-percent">0%</div>
+            <div class="stat-label">تقدم الختمة</div>
+          </div>
+          <div class="stat-pill" id="stat-pill-completed" style="cursor: pointer;">
+            <div class="stat-num" id="home-khatma-count">0</div>
+            <div class="stat-label">ختمات منجزة</div>
+          </div>
+          <div class="stat-pill" id="stat-pill-favs" style="cursor: pointer;">
+            <div class="stat-num" id="home-favs-count">0</div>
+            <div class="stat-label">في المفضلة</div>
+          </div>
+        </div>
+
+        <!-- 5 Large Wide Action Buttons (الأزرار العريضة الأساسية) -->
+        <div class="action-buttons-list">
+          <!-- 1. المصحف الكريم -->
+          <div class="action-btn-wide" id="btn-nav-mushaf">
+            <div class="action-btn-content">
+              <div class="action-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">المصحف الكريم</span>
+                <span class="action-btn-desc">قراءة ١١٤ سورة بنظام تدفق الكلمات وحفظ تلقائي</span>
+              </div>
+            </div>
+            <span class="action-chevron">❮</span>
+          </div>
+
+          <!-- 2. الاستماع للمصحف أونلاين -->
+          <div class="action-btn-wide" id="btn-nav-audio-online">
+            <div class="action-btn-content">
+              <div class="action-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                </svg>
+              </div>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">الاستماع للمصحف أونلاين</span>
+                <span class="action-btn-desc">الشيخ أحمد نعينع برواية حفص عن عاصم وباقي القراء</span>
+              </div>
+            </div>
+            <span class="action-chevron">❮</span>
+          </div>
+
+          <!-- 3. الاستماع بدون إنترنت -->
+          <div class="action-btn-wide" id="btn-nav-audio-offline">
+            <div class="action-btn-content">
+              <div class="action-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">الاستماع بدون إنترنت</span>
+                <span class="action-btn-desc">تحميل السور دفعة واحدة للاستماع في أي وقت دون اتصال</span>
+              </div>
+            </div>
+            <span class="action-chevron">❮</span>
+          </div>
+
+          <!-- 4. المفضلة -->
+          <div class="action-btn-wide" id="btn-nav-favorites">
+            <div class="action-btn-content">
+              <div class="action-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">المفضلة</span>
+                <span class="action-btn-desc">السور والآيات والشيوخ المحفوظة لسرعة الوصول</span>
+              </div>
+            </div>
+            <span class="action-chevron">❮</span>
+          </div>
+
+          <!-- 5. الروايات (10 قراءات) -->
+          <div class="action-btn-wide" id="btn-nav-qiraat">
+            <div class="action-btn-content">
+              <div class="action-icon-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">الروايات (10 قراءات)</span>
+                <span class="action-btn-desc">دليل القراءات العشر وأئمتها ورواتهم المعتمدين</span>
+              </div>
+            </div>
+            <span class="action-chevron">❮</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- ============================================== -->
+      <!-- VIEW 2: SURAHS SCREEN (شاشة فهرس السور)         -->
+      <!-- ============================================== -->
+      <section id="view-surahs" class="view-content">
+        <div class="surahs-controls-bar">
+          <div class="search-box-wrapper">
+            <span class="search-icon-pos">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="text" id="surah-search-input" class="search-input" placeholder="ابحث باسم السورة (مثلاً: الفاتحة، الكهف)..." autocomplete="off" />
+            <button id="search-clear-btn" class="search-clear-btn" aria-label="مسح البحث">✕</button>
+          </div>
+
+          <div class="surahs-actions-row">
+            <span class="surahs-count-label" id="surahs-results-count">١١٤ سورة</span>
+            <button class="btn-khatma-new" id="btn-start-new-khatma" title="بدء ختمة جديدة">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              بدء ختمة جديدة
+            </button>
+          </div>
+        </div>
+
+        <div id="surahs-list-container" class="surahs-list">
+          <!-- Filled dynamically by script.js -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 3: MUSHAF READING SCREEN (شاشة القراءة)     -->
+      <!-- ============================================== -->
+      <section id="view-mushaf" class="view-content">
+        <!-- Surah Header Card -->
+        <div class="mushaf-header-bar">
+          <button class="icon-btn" id="btn-mushaf-back" title="رجوع للسور">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          
+          <div class="mushaf-title-group">
+            <div class="mushaf-surah-title" id="mushaf-current-name">سورة الفاتحة</div>
+            <div class="mushaf-surah-details" id="mushaf-current-details">مكية • ٧ آيات</div>
+          </div>
+
+          <div style="display: flex; gap: 4px;">
+            <button class="icon-btn" id="btn-mushaf-fav-toggle" title="حفظ في المفضلة">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button class="icon-btn" id="btn-mushaf-listen-direct" title="استماع لهذه السورة">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mushaf Paper Canvas -->
+        <div class="mushaf-paper-container">
+          <!-- Bismillah Header (Except Surah 9) -->
+          <div class="bismillah-frame" id="mushaf-bismillah-box">
+            <div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</div>
+            <div class="ornate-line">✦ ۝ ✦</div>
+          </div>
+
+          <!-- Flow Layout Text (كل كلمة span.word بنظام flex و gap) -->
+          <div class="mushaf-flow-wrapper" id="mushaf-flow-container">
+            <!-- Rendered by script.js -->
+          </div>
+
+          <!-- Next Surah Transition Trigger Card (بدون أي تمرير أوتوماتيكي مفاجئ) -->
+          <div id="mushaf-next-surah-card" class="next-surah-auto-trigger" style="display: none;">
+            <div style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700;">ختام السورة المباركة:</div>
+            <div id="next-surah-card-title" style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary);">سورة البقرة</div>
+            <button id="btn-jump-next-surah" class="btn-primary" style="padding: 8px 22px; font-size: 0.88rem; border-radius: 12px; margin-top: 4px; display: inline-flex; align-items: center; gap: 6px;">
+              <span>الانتقال للسورة التالية</span>
+              <span>❯</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Bar (الشريط السفلي العائم) -->
+        <div class="mushaf-floating-toolbar" id="mushaf-floating-toolbar">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="btn-prev-surah" title="السورة السابقة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <select id="mushaf-surah-dropdown" class="surah-quick-select" aria-label="الانتقال السريع لسورة">
+              <!-- Options populated by JS -->
+            </select>
+            <button class="toolbar-btn" id="btn-next-surah" title="السورة التالية">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="toolbar-divider"></div>
+
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="btn-font-smaller" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="btn-font-larger" title="تكبير الخط">A+</button>
+            <button class="toolbar-btn" id="btn-toggle-gap" title="ضبط المسافات بين الكلمات">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 4: AUDIO PLAYER SCREEN (شاشة الصوت)        -->
+      <!-- ============================================== -->
+      <section id="view-audio" class="view-content">
+        <div class="player-main-card">
+          <div class="player-artwork-box">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+
+          <div class="player-surah-title" id="player-surah-title">سورة الفاتحة</div>
+          <div class="player-reciter-name" id="player-reciter-name">الشيخ أحمد نعينع</div>
+          <div class="player-riwayah-name" id="player-riwayah-name">حفص عن عاصم</div>
+
+          <button class="btn-select-reciter" id="btn-open-reciters-modal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            اختيار الشيخ والرواية
+          </button>
+
+          <!-- Sleep Timer Active Pill -->
+          <div id="sleep-timer-badge" class="sleep-timer-active-badge" style="display: none;">
+            <span>⏱ مؤقت النوم:</span>
+            <span id="sleep-timer-countdown">15:00</span>
+          </div>
+
+          <!-- Timeline -->
+          <div class="audio-timeline-container">
+            <input type="range" id="audio-seek-slider" class="time-slider" min="0" max="100" value="0" step="0.1" />
+            <div class="time-labels">
+              <span id="audio-current-time">00:00</span>
+              <span id="audio-duration-time">--:--</span>
+            </div>
+          </div>
+
+          <!-- Playback Controls: Two navigation arrows only + Center Play/Pause -->
+          <div class="compact-playback-controls">
+            <button class="compact-nav-arrow" id="btn-audio-prev-surah" title="السورة السابقة" aria-label="السورة السابقة">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+            </button>
+
+            <button class="btn-play-pause-main" id="btn-play-pause" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+              <svg id="play-pause-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </button>
+
+            <button class="compact-nav-arrow" id="btn-audio-next-surah" title="السورة التالية" aria-label="السورة التالية">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+            </button>
+          </div>
+
+          <!-- Compact Clean Controls: Modes & Quick Tools -->
+          <div class="compact-audio-controls-card">
+            <div class="compact-modes-bar">
+              <button class="compact-mode-btn mode-toggle-btn active" id="btn-mode-autoplay" data-mode="autoplay" title="تشغيل تلقائي للسورة التالية">
+                <span>🔁</span>
+                <span>تلقائي</span>
+              </button>
+              <button class="compact-mode-btn mode-toggle-btn" id="btn-mode-repeat" data-mode="repeat" title="تكرار السورة الحالية">
+                <span>🔂</span>
+                <span>تكرار</span>
+              </button>
+              <button class="compact-mode-btn mode-toggle-btn" id="btn-mode-shuffle" data-mode="shuffle" title="تشغيل عشوائي">
+                <span>🔀</span>
+                <span>عشوائي</span>
+              </button>
+            </div>
+
+            <div class="compact-audio-tools-row">
+              <button class="compact-tool-btn" id="btn-open-sleep-modal">
+                <span>⏱️</span>
+                <span>وضع النوم</span>
+              </button>
+
+              <button class="compact-tool-btn" id="btn-download-surah-offline">
+                <span id="download-tool-icon">📥</span>
+                <span id="download-tool-label">تحميل أوفلاين</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Surah List for Audio -->
+        <div style="margin-bottom: 80px;">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-secondary);">قائمة سور المصحف للاستماع:</h3>
+          <div id="player-surahs-quick-list" class="surahs-list">
+            <!-- Dynamic list -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 5: OFFLINE AUDIO SCREEN (السور المحملة)   -->
+      <!-- ============================================== -->
+      <section id="view-offline" class="view-content">
+        <div class="home-hero-card">
+          <div class="hero-header-row">
+            <span class="hero-pill">الاستماع أوفلاين بدون إنترنت</span>
+            <span class="hero-status-tag" id="offline-storage-estimate">الذاكرة المحلية</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">
+            السور المحفوظة هنا تعمل معك في أي وقت دون اتصال بالإنترنت. يتم تخزين الملفات عبر CacheStorage داخل التطبيق.
+          </p>
+        </div>
+
+        <div id="offline-surahs-list" class="surahs-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 6: FAVORITES SCREEN (المفضلة)             -->
+      <!-- ============================================== -->
+      <section id="view-favorites" class="view-content">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="fav-surahs">السور المفضلة</button>
+          <button class="tab-btn" data-tab="fav-ayahs">الآيات المحفوظة</button>
+          <button class="tab-btn" data-tab="fav-reciters">القراء المفضلون</button>
+        </div>
+
+        <div id="fav-content-surahs" class="tab-content active">
+          <div id="favorites-surahs-list" class="surahs-list"></div>
+        </div>
+
+        <div id="fav-content-ayahs" class="tab-content" style="display: none;">
+          <div id="favorites-ayahs-list" class="surahs-list"></div>
+        </div>
+
+        <div id="fav-content-reciters" class="tab-content" style="display: none;">
+          <div id="favorites-reciters-list" class="surahs-list"></div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 7: KHATMA STATS (الإحصائيات والختمات)    -->
+      <!-- ============================================== -->
+      <section id="view-khatma" class="view-content">
+        <div class="khatma-summary-card">
+          <div class="khatma-circle-progress">
+            <svg class="progress-circular-svg" viewBox="0 0 100 100">
+              <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle id="khatma-circle-svg-fill" class="circle-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <span id="khatma-percent-display" class="khatma-percent-text">0%</span>
+          </div>
+
+          <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary);">الختمة القرآنية الحالية</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
+            تتبع قراءتك لسور القرآن الكريم الـ ١١٤ واحتسب الأجر عند إتمام كل ختمة.
+          </p>
+
+          <div class="khatma-stats-grid">
+            <div class="khatma-stat-box">
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--accent-gold);" id="khatma-read-count">0 / 114</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">سورة مقروءة</div>
+            </div>
+            <div class="khatma-stat-box">
+              <div style="font-size: 1.3rem; font-weight: 800; color: var(--accent-gold);" id="khatma-total-completed">0</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">ختمات مكتملة بالكامل</div>
+            </div>
+          </div>
+
+          <button class="btn-complete-khatma" id="btn-complete-khatma-action">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            إتمام الختمة الحالية ودعاء الختم
+          </button>
+        </div>
+
+        <div style="margin-bottom: 80px;">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-secondary);">تحديد السور المقروءة في هذه الختمة:</h3>
+          <div id="khatma-checklist-container" class="surahs-list"></div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 8: 10 QIRA'AT SCREEN (الروايات العشر)      -->
+      <!-- ============================================== -->
+      <section id="view-qiraat" class="view-content">
+        <div class="qiraat-hero">
+          <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--accent-gold);">مكتبة القراءات والروايات المتواترة</h2>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 6px; line-height: 1.7;">
+            نزل القرآن الكريم على سبعة أحرف، وتواترت القراءات العشر الكبرى والصغرى عبر أئمة القراءات ورواتهم الثقات جيلاً بعد جيل. يوفر التطبيق مكتبة صوتية شاملة تضم تلاوات عطرة لكافة الروايات والقراءات المتواترة بأصوات كبار قراء العالم الإسلامي.
+          </p>
+        </div>
+
+        <div id="qiraat-cards-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 9: ABOUT SCREEN (حول التطبيق - نص حرفي)    -->
+      <!-- ============================================== -->
+      <section id="view-about" class="view-content">
+        <div class="static-page-card">
+          <div class="static-page-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            حول التطبيق
+          </div>
+
+          <div class="static-verbatim-text">تطبيق المصحف المجمع هو تطبيق إسلامي يهدف إلى تسهيل قراءة واستماع القرآن الكريم. يوفر التطبيق النص القرآني كاملاً بالرسم العثماني، مع إمكانية الاستماع للعديد من القراء والروايات (أونلاين وأوفلاين)، وميزة متابعة الختمة، وحفظ المفضلة. التطبيق يعمل بدون إنترنت بعد تحميل البيانات. نسأل الله أن يجعله صدقة جارية. لأي استفسارات أو دعم، يرجى التواصل عبر: ahmedgohar088@gmail.com</div>
+
+          <div class="contact-highlight">
+            <span>البريد الإلكتروني للدعم:</span>
+            <a href="mailto:ahmedgohar088@gmail.com" class="contact-email-link">ahmedgohar088@gmail.com</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- VIEW 10: PRIVACY POLICY (سياسة الخصوصية - حرفي) -->
+      <!-- ============================================== -->
+      <section id="view-privacy" class="view-content">
+        <div class="static-page-card">
+          <div class="static-page-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            سياسة الخصوصية
+          </div>
+
+          <div class="static-verbatim-text">نحن في تطبيق المصحف المجمع نحترم خصوصيتك. التطبيق لا يجمع أي بيانات شخصية ولا يطلب تسجيل دخول. جميع بياناتك (المفضلة، الختمات، آخر موضع قراءة) يتم حفظها محلياً على جهازك فقط. التطبيق يستخدم الإذن بالعمل في الخلفية وإرسال الإشعارات فقط لتشغيل الصوت وإعلامك بحالة التحميل. روابط الصوتيات يتم جلبها من منصات استضافة خارجية (مثل Archive.org). لأي استفسارات، تواصل معنا: ahmedgohar088@gmail.com</div>
+
+          <div class="contact-highlight">
+            <span>للتواصل بشأن الخصوصية:</span>
+            <a href="mailto:ahmedgohar088@gmail.com" class="contact-email-link">ahmedgohar088@gmail.com</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- PERSISTENT MINI AUDIO PLAYER (المشغل العائم)    -->
+      <!-- ============================================== -->
+      <div id="floating-mini-player" class="floating-mini-player">
+        <div class="mini-player-info" id="mini-player-click-area">
+          <div class="mini-thumb">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </div>
+          <div class="mini-text-group">
+            <div class="mini-surah-name" id="mini-surah-title">سورة الفاتحة</div>
+            <div class="mini-reciter-name" id="mini-reciter-title">الشيخ أحمد نعينع</div>
+          </div>
+        </div>
+        <div class="mini-controls">
+          <button class="icon-btn" id="mini-btn-play-pause" title="تشغيل / إيقاف">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button class="icon-btn" id="mini-btn-close" title="إغلاق المشغل">✕</button>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- SIDE DRAWER NAVIGATION (القائمة الجانبية)        -->
+      <!-- ============================================== -->
+      <div id="drawer-overlay" class="drawer-overlay"></div>
+      <aside id="drawer-panel" class="drawer-panel">
+        <div class="drawer-header">
+          <button id="drawer-close-btn" class="drawer-close-btn" aria-label="إغلاق القائمة">✕</button>
+          <div class="drawer-app-name">المصحف المجمع</div>
+          <div class="drawer-app-sub">إصدار الهواتف المحمولة والويب</div>
+        </div>
+
+        <nav class="drawer-nav-list">
+          <a class="drawer-nav-item active" data-nav="home">
+            <span class="nav-icon">🏠</span> الرئيسية
+          </a>
+          <a class="drawer-nav-item" data-nav="surahs">
+            <span class="nav-icon">📖</span> المصحف الكريم
+          </a>
+          <a class="drawer-nav-item" data-nav="audio">
+            <span class="nav-icon">🎧</span> الاستماع الصوتي
+          </a>
+          <a class="drawer-nav-item" data-nav="offline">
+            <span class="nav-icon">📥</span> السور المحملة (أوفلاين)
+          </a>
+          <a class="drawer-nav-item" data-nav="khatma">
+            <span class="nav-icon">📊</span> الإحصائيات (الختمات)
+          </a>
+          <a class="drawer-nav-item" data-nav="favorites">
+            <span class="nav-icon">⭐</span> المفضلة
+          </a>
+          <a class="drawer-nav-item" data-nav="qiraat">
+            <span class="nav-icon">📜</span> الروايات (١٠ قراءات)
+          </a>
+          <a class="drawer-nav-item" data-nav="about">
+            <span class="nav-icon">ℹ️</span> حول التطبيق
+          </a>
+          <a class="drawer-nav-item" id="drawer-nav-reading-settings" style="cursor: pointer;">
+            <span class="nav-icon">⚙️</span> إعدادات المصحف والقراءة
+          </a>
+          <a class="drawer-nav-item" data-nav="privacy">
+            <span class="nav-icon">🛡️</span> سياسة الخصوصية
+          </a>
+        </nav>
+
+        <div class="drawer-footer">
+          <div class="theme-toggle-row" id="drawer-theme-toggle">
+            <span style="font-weight: 700; font-size: 0.9rem;">الوضع المظلم</span>
+            <span id="drawer-theme-status" style="font-size: 0.8rem; color: var(--accent-gold);">معطل</span>
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center;">
+            تطبيق إسلامي صدقة جارية • نص المصحف من <a href="https://tanzil.net" target="_blank" rel="noopener" style="color: var(--accent-gold);">Tanzil Project (tanzil.net)</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============================================== -->
+      <!-- MODAL: RECITERS SELECT (اختيار القارئ)          -->
+      <!-- ============================================== -->
+      <div id="modal-reciters" class="modal-backdrop">
+        <div class="modal-window">
+          <div class="modal-header">
+            <span class="modal-title">اختيار الشيخ والرواية</span>
+            <button class="icon-btn modal-close-btn" data-modal="modal-reciters">✕</button>
+          </div>
+          <div style="padding: 10px 16px 4px 16px;">
+            <input type="text" id="reciter-search-input" class="search-input" placeholder="ابحث باسم الشيخ أو الرواية (مثلاً: ورش، الحصري، قالون)..." style="font-size: 0.88rem; padding: 10px 14px;" />
+          </div>
+          <div class="reciter-filter-bar" id="reciter-riwayah-filters">
+            <button class="filter-pill active" data-filter="all">الكل (٩٤ قارئاً)</button>
+            <button class="filter-pill" data-filter="حفص">حفص عن عاصم</button>
+            <button class="filter-pill" data-filter="ورش">ورش عن نافع</button>
+            <button class="filter-pill" data-filter="قالون">قالون عن نافع</button>
+            <button class="filter-pill" data-filter="شعبة">شعبة عن عاصم</button>
+            <button class="filter-pill" data-filter="السوسي">السوسي عن أبي عمرو</button>
+            <button class="filter-pill" data-filter="الدوري عن الكسائي">الدوري عن الكسائي</button>
+            <button class="filter-pill" data-filter="الدوري عن أبي عمرو">الدوري عن أبي عمرو</button>
+            <button class="filter-pill" data-filter="خلاد">خلاد عن حمزة</button>
+            <button class="filter-pill" data-filter="يعقوب">يعقوب الحضرمي</button>
+            <button class="filter-pill" data-filter="ابن وردان">ابن وردان</button>
+            <button class="filter-pill" data-filter="خلف">خلف عن حمزة</button>
+            <button class="filter-pill" data-filter="هشام">هشام عن ابن عامر</button>
+            <button class="filter-pill" data-filter="البزي">البزي وقنبل</button>
+            <button class="filter-pill" data-filter="الكسائي">الكسائي وإسحاق</button>
+            <button class="filter-pill" data-filter="ابن ذكوان">ابن ذكوان</button>
+            <button class="filter-pill" data-filter="ابن جماز">ابن جماز</button>
+          </div>
+          <div class="modal-body" id="modal-reciters-list">
+            <!-- Populated by JS -->
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary modal-close-btn" data-modal="modal-reciters">إغلاق</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- MODAL: READING SETTINGS (إعدادات القراءة والمصحف) -->
+      <!-- ============================================== -->
+      <div id="modal-reading-settings" class="modal-backdrop">
+        <div class="modal-window">
+          <div class="modal-header">
+            <span class="modal-title">⚙️ إعدادات المصحف والقراءة</span>
+            <button class="icon-btn modal-close-btn" data-modal="modal-reading-settings">✕</button>
+          </div>
+          <div class="modal-body">
+            <!-- Mode 1: Flip vs Scroll -->
+            <div class="settings-group">
+              <div class="settings-group-title">
+                <span>📖</span> نمط عرض وتقليب المصحف:
+              </div>
+              <div class="setting-segment-group">
+                <button class="segment-btn active" id="btn-setting-mode-vertical" data-mode="vertical">
+                  <span>⇅</span>
+                  <span>تمرير عمودي متصل</span>
+                </button>
+                <button class="segment-btn" id="btn-setting-mode-horizontal" data-mode="horizontal">
+                  <span>⇄</span>
+                  <span>تقليب أفقي كالصفحات</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mode 2: Ayahs per page (for Horizontal Mode) -->
+            <div class="settings-group" id="setting-group-ayahs-per-page">
+              <div class="settings-group-title">
+                <span>📑</span> تقسيم الآيات في الصفحة (الوضع الأفقي):
+              </div>
+              <div class="setting-segment-group">
+                <button class="segment-btn" id="btn-setting-ayahs-5" data-count="5">
+                  ٥ آيات
+                </button>
+                <button class="segment-btn active" id="btn-setting-ayahs-7" data-count="7">
+                  ٧ آيات (الموصى به)
+                </button>
+                <button class="segment-btn" id="btn-setting-ayahs-10" data-count="10">
+                  ١٠ آيات
+                </button>
+              </div>
+            </div>
+
+            <!-- Mode 3: Quran Font Size -->
+            <div class="settings-group">
+              <div class="settings-group-title">
+                <span>🔤</span> حجم الخط القرآني:
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-secondary); padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-color);">
+                <button class="icon-btn" id="btn-setting-font-minus" style="font-weight: 800; font-size: 1.1rem;">A-</button>
+                <span id="setting-font-size-label" style="font-weight: 800; color: var(--accent-gold); font-size: 1rem;">26 بكسل</span>
+                <button class="icon-btn" id="btn-setting-font-plus" style="font-weight: 800; font-size: 1.1rem;">A+</button>
+              </div>
+            </div>
+
+            <!-- Mode 3b: Quran Font Choice -->
+            <div class="settings-group">
+              <div class="settings-group-title">
+                <span>🖋️</span> نوع الخط القرآني:
+              </div>
+              <div class="setting-segment-group" style="flex-wrap: wrap;">
+                <button class="segment-btn active" data-quran-font="amiri-quran" style="font-family: 'Amiri Quran', serif;">الأميري قرآن</button>
+                <button class="segment-btn" data-quran-font="scheherazade" style="font-family: 'Scheherazade New', serif;">شهرزاد</button>
+                <button class="segment-btn" data-quran-font="noto-naskh" style="font-family: 'Noto Naskh Arabic', serif;">نوتو نسخ</button>
+                <button class="segment-btn" data-quran-font="amiri" style="font-family: 'Amiri', serif;">أميري</button>
+              </div>
+            </div>
+
+            <!-- Mode 4: Word Spacing -->
+            <div class="settings-group">
+              <div class="settings-group-title">
+                <span>📐</span> المسافات بين الكلمات:
+              </div>
+              <div class="setting-segment-group">
+                <button class="segment-btn active" id="btn-setting-gap-tight" data-gap="0">
+                  مصحف ورقي ملتحم
+                </button>
+                <button class="segment-btn" id="btn-setting-gap-balanced" data-gap="1">
+                  متوازن
+                </button>
+                <button class="segment-btn" id="btn-setting-gap-relaxed" data-gap="2">
+                  موسع
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-primary modal-close-btn" data-modal="modal-reading-settings">تم وتطبيق</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- MODAL: SLEEP TIMER (مؤقت النوم)                 -->
+      <!-- ============================================== -->
+      <div id="modal-sleep" class="modal-backdrop">
+        <div class="modal-window">
+          <div class="modal-header">
+            <span class="modal-title">وضع النوم (إيقاف تلقائي)</span>
+            <button class="icon-btn modal-close-btn" data-modal="modal-sleep">✕</button>
+          </div>
+          <div class="modal-body">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+              اختر المدة التي يتوقف بعدها تلاوة القرآن تلقائياً لتستمتع بنوم هادئ:
+            </p>
+            <div class="sleep-options-list">
+              <button class="sleep-option-btn" data-minutes="5">
+                <span>٥ دقائق</span>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">إيقاف سريع</span>
+              </button>
+              <button class="sleep-option-btn" data-minutes="10">
+                <span>١٠ دقائق</span>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">استرخاء</span>
+              </button>
+              <button class="sleep-option-btn" data-minutes="15">
+                <span>١٥ دقيقة</span>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">شائع</span>
+              </button>
+              <button class="sleep-option-btn" data-minutes="30">
+                <span>٣٠ دقيقة</span>
+                <span style="font-size: 0.7rem; color: var(--text-muted);">وقت ممتد</span>
+              </button>
+            </div>
+
+            <!-- Custom Time Input (وقت حر بالدقائق) -->
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);">
+              <label for="custom-sleep-input" style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">
+                ⏱️ وقت حر مخصص (بالدقائق):
+              </label>
+              <div style="display: flex; gap: 8px;">
+                <input type="number" id="custom-sleep-input" min="1" max="600" placeholder="مثلاً: 45، 60، 90..." style="flex: 1; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 12px; background: var(--bg-card); color: var(--text-primary); font-size: 0.95rem; outline: none;" />
+                <button id="btn-set-custom-sleep" class="btn-primary" style="padding: 8px 16px; border-radius: 12px; font-weight: 700; white-space: nowrap;">
+                  تفعيل
+                </button>
+              </div>
+            </div>
+
+            <button class="sleep-option-btn" id="btn-cancel-sleep-timer" style="width: 100%; margin-top: 12px; color: var(--danger);">
+              إلغاء مؤقت النوم
+            </button>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary modal-close-btn" data-modal="modal-sleep">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- MODAL: KHATM DUAA (دعاء ختم القرآن)             -->
+      <!-- ============================================== -->
+      <div id="modal-khatm-duaa" class="modal-backdrop">
+        <div class="modal-window" style="max-width: 500px;">
+          <div class="modal-header">
+            <span class="modal-title">دعاء ختم القرآن الكريم</span>
+            <button class="icon-btn modal-close-btn" data-modal="modal-khatm-duaa">✕</button>
+          </div>
+          <div class="modal-body" style="line-height: 2; font-family: var(--font-text); font-size: 1.05rem;">
+            <p style="text-align: center; color: var(--accent-gold); font-weight: bold; margin-bottom: 10px;">
+              تقبّل الله ختمتكم وجعلها نوراً لكم يوم القيامة
+            </p>
+            <p>
+              اللَّهُمَّ ارْحَمْنِي بِالقُرْآنِ وَاجْعَلْهُ لِي إِمَاماً وَنُوراً وَهُدًى وَرَحْمَةً، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلاَوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ العَالَمِينَ. اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ وَاجْعَلِ المَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-primary" id="btn-confirm-khatma-recorded">تسجيل الختمة والبدء من جديد</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- MODAL: DOWNLOAD CHOICE (خيارات التحميل أوفلاين)  -->
+      <!-- ============================================== -->
+      <div id="modal-download-choice" class="modal-backdrop">
+        <div class="modal-window" style="max-width: 440px;">
+          <div class="modal-header">
+            <span class="modal-title">📥 خيارات التحميل للاستماع أوفلاين</span>
+            <button class="icon-btn modal-close-btn" data-modal="modal-download-choice">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="background: var(--bg-secondary); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; border: 1px solid var(--border-color);">
+              <div style="font-size: 0.78rem; color: var(--text-muted);">القارئ المختار للتنزيل:</div>
+              <div id="download-choice-reciter-name" style="font-weight: 800; color: var(--accent-gold); font-size: 1.05rem; margin-top: 2px;">الشيخ أحمد نعينع</div>
+              <div id="download-choice-riwayah-name" style="font-size: 0.82rem; color: var(--text-secondary);">حفص عن عاصم</div>
+            </div>
+
+            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.6;">
+              اختر نوع التحميل لحفظ الملفات الصوتية في الذاكرة المحلية لهاتفك لتشغيلها في أي وقت بدون إنترنت:
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Option 1: Current Surah Only -->
+              <button class="download-choice-card-btn" id="btn-action-download-current-surah">
+                <div class="choice-icon">📖</div>
+                <div class="choice-info">
+                  <div class="choice-title" id="download-current-surah-title">تحميل السورة الحالية فقط</div>
+                  <div class="choice-desc">حفظ السورة المعروضة حالياً في الهاتف للاستماع السريع بدون إنترنت</div>
+                </div>
+                <div class="choice-arrow">❯</div>
+              </button>
+
+              <!-- Option 2: Full Quran (114 Surahs) -->
+              <button class="download-choice-card-btn highlight" id="btn-action-download-full-quran">
+                <div class="choice-icon">🕌</div>
+                <div class="choice-info">
+                  <div class="choice-title">تحميل المصحف كاملاً (١١٤ سورة)</div>
+                  <div class="choice-desc">حفظ القرآن الكريم كاملاً بصوت هذا الشيخ مع مؤشر تقدم عام للتحميل</div>
+                </div>
+                <div class="choice-arrow">❯</div>
+              </button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary modal-close-btn" data-modal="modal-download-choice">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- MODAL: DOWNLOAD PROGRESS (تحميل دفعة واحدة)     -->
+      <!-- ============================================== -->
+      <div id="modal-download" class="modal-backdrop">
+        <div class="modal-window">
+          <div class="modal-header">
+            <span class="modal-title" id="download-modal-title">تحميل السورة للاستماع أوفلاين</span>
+          </div>
+          <div class="modal-body">
+            <p id="download-modal-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">
+              جاري تنزيل ملف الصوت إلى الذاكرة المحلية للتطبيق...
+            </p>
+            <div class="progress-bar-bg">
+              <div id="download-progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); direction: ltr;">
+              <span id="download-percent-label">0%</span>
+              <span id="download-size-label">جارٍ التحميل...</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="btn-abort-download">إلغاء التحميل</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Notice -->
+      <div id="toast-notice" class="toast-notice">
+        <span id="toast-icon">ℹ️</span>
+        <span id="toast-message">تم الحفظ بنجاح</span>
+      </div>
+
+    </div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="global-audio-element" preload="none"></audio>
+
+    <!-- Main Vanilla JavaScript -->
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
