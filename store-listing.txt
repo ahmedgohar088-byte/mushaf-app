@@ -1,0 +1,54 @@
+المصحف المجمع — بيانات المتجر (Google Play)
+
+الوصف القصير (Short description — 69 حرفًا، الحد 80):
+المصحف المجمع: اقرأ واستمع للقرآن الكريم بصوت 94 قارئًا، بدون إنترنت!
+
+الوصف الكامل (Full description):
+المصحف المجمع 📖
+تطبيق إسلامي لقراءة القرآن الكريم والاستماع إليه — صدقة جارية.
+
+📖 النص القرآني كامل بالرسم العثماني
+🎧 استماع بأصوات 94 قارئًا و10 روايات
+📥 حمّل السور واستمع إليها بدون إنترنت
+🔖 متابعة الختمة وحفظ تقدمك تلقائيًا
+⭐ المفضلة لآياتك وسورك
+🌙 الوضع المظلم والفاتح
+✒️ خطوط قرآنية متعددة، وحجم خط وتقسيم آيات حسب رغبتك
+🔁 تكرار وعشوائي ووضع النوم أثناء الاستماع
+
+اقرأ 114 سورة بنظام تدفق الكلمات، واستمع أينما كنت — حتى بدون إنترنت بعد تحميل السور. حمّل المصحف المجمع وابدأ ختمتك اليوم!
+
+---
+إجابات Google Play: Data safety وتقييم المحتوى
+(مبنية على كود الريبو نفسه — قراءة بس، مفيش حاجة اتغيرت)
+
+Data safety:
+1. Does your app collect or share any of the required user data types? No
+   (مفيش حسابات، مفيش Firebase، مفيش إعلانات، مفيش تحليلات — الكود نفسه مفيهوش أي جمع بيانات. النص القرآني محلي، والصوت بيتحمل من archive.org.)
+2. Is all of the user data collected by your app encrypted in transit? لا ينطبق (مفيش بيانات بتتجمع أصلًا)
+3. Do you provide a way for users to request that their data be deleted? لا ينطبق (مفيش بيانات على سيرفر؛ التقدم محفوظ على الجهاز وبيمسح بمسح بيانات التطبيق أو إلغاء تثبيته)
+4. Data types: كل الأنواع No (اسم، إيميل، موقع، صور، رسايل، مشتريات، صحة، مالية، معرّفات الجهاز...)
+5. رابط الخصوصية: https://ahmedgohar088-byte.github.io/mushaf-privacy/privacy-policy.html
+6. Account deletion URL: مش مطلوب (مفيش حسابات)
+
+Ads declaration:
+Contains ads? No
+
+App access:
+مفيش تسجيل دخول — كل مزايا التطبيق متاحة من غير أي وصول خاص.
+
+Content rating (IARC):
+- Category: مش لعبة (تطبيق قرآن / كتب ومراجع)
+- Violence: No. Blood: No. Fear/horror: No.
+- Sexuality / nudity: No.
+- Language (كلام بذيء): No.
+- Controlled substances: No.
+- Gambling / simulated gambling: No.
+- User-generated content / users can interact or exchange info: No.
+- Shares user location: No.
+- Digital purchases: No.
+- Unrestricted internet access / web browsing: No.
+- المتوقع: Everyone.
+
+Target audience:
+Everyone / كل الأعمار (مفيش إعلانات ولا حسابات ولا تفاعل بين المستخدمين).
